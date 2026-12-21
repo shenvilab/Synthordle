@@ -1,144 +1,205 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Synthordle</title>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <link rel="stylesheet" href="wordle.css">
-  <style>
-    .aboutModal p:last-of-type, 
-    .aboutModal p:nth-last-of-type(2), 
-    .aboutModal p:nth-last-of-type(3), 
-    .aboutModal a {
-      text-align: center; /* Center-align the text */
-      margin: 0 auto; /* Ensure proper centering */
-    }
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Synthordle</title>
+  <meta name="description" content="A daily chemistry puzzle: choose the reaction conditions, in order, that turn a starting material into the target molecule.">
 
-    .aboutModal button {
-      display: block; /* Make the button a block element */
-      margin: 2vw auto 0 auto; /* Center the button horizontally and add spacing */
-    }
-  </style>
+  <!-- Browser tab / home-screen icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Link previews (Slack, iMessage, social media) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Synthordle">
+  <meta property="og:description" content="A daily chemistry puzzle: choose the reaction conditions, in order, that turn a starting material into the target molecule.">
+  <meta property="og:url" content="https://shenvilab.github.io/Synthordle/">
+  <meta property="og:image" content="https://shenvilab.github.io/Synthordle/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Synthordle game board">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="wordle.css">
+  <script src="wordle.js" defer></script>
+  <!-- 100% privacy-first analytics -->
+  <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </head>
 
 <body>
-  <br>
-  <h1 id="title">Synthordle</h1>
-  <br>
-  <hr>
-  <br>
-  <!-- Overlay message -->
-<div id="rotate-message" class="rotate-message">
-  <p>Please rotate your device horizontally for the best experience.</p>
-</div>
-  <!-- Modal for settings -->
-  <div id="settingsModal" class="modal">
-    <div class="modal-content">
-        <h2>Game Settings</h2>
-        <label for="reactionID">Reaction ID:</label>
-        <input type="range" min="0" value="0" class="reaction-id-input" id="reactionID" style="width: 80px;">
-        <span id="IDValue">0</span>
-        <button id="Daily" class="daily" onclick="randomizeReactionId()">Randomize</button>
-        <br><br>
-        <label for="numGuesses">Number Of Guesses:</label>
-        <input type="range" id="numGuesses" min="1" max="5" value="4">
-        <span id="guessValue">4</span>
-        <br><br>
-        <label for="direction">Direction:</label>
-        <select id="direction">
-          <option value="retro">Retro</option>
-          <option value="forward">Forward</option>
-        </select>
-        <br><br>
-        <label for="difficulty">Difficulty:</label>
-        <select id="difficulty">
-          <option value="hard">Hard</option>
-          <option value="easy">Easy</option>
-        </select>
-        <br><br>
-        <div class="modal-buttons"></div>
-        <button id="saveSettings">Save</button>
-        <button id="cancelButton">Cancel</button>
+  <header class="site-header">
+    <h1 id="title">Synthordle</h1>
+    <div class="header-actions">
+      <button id="aboutIcon" class="icon-button" type="button" aria-label="How to play">
+        <img src="about.png" alt="">
+      </button>
+      <button id="statsIcon" class="icon-button" type="button" aria-label="Statistics">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <rect x="3.5" y="12" width="4" height="8.5" rx="0.6"/>
+          <rect x="10" y="4" width="4" height="16.5" rx="0.6"/>
+          <rect x="16.5" y="8.5" width="4" height="12" rx="0.6"/>
+        </svg>
+      </button>
+      <button id="gearIcon" class="icon-button" type="button" aria-label="Settings">
+        <img src="gear.png" alt="">
+      </button>
     </div>
-  </div>
+  </header>
 
-  <div id="aboutModal" class="aboutModal">
-    <div class="modal-content">
-      <h2>Synthordle</h2>
-      <p>Identify a synthetic pathway for a target product by selecting the correct sequence of reaction conditions.</p>
-      <hr>
-      
-      <h2>Game Settings</h2>
-      <ul>
-        <li><strong>Reaction Pathway (ID):</strong> Choose a specific reaction.</li>
-        <li><strong>Number of Guesses:</strong> Set the number of attempts.</li>
-        <li><strong>Direction:</strong> Select "Forward" or "Retro-" Synthetic Analysis.</li>
-      </ul>
-      <hr>
-      
-      <h2>Gameplay</h2>
-      <ul>
-        <li><strong>Select Reagents:</strong> Use the displayed keyboard to choose reaction conditions.</li>
-        <li><strong>Submit a Guess:</strong> Click "Enter" after filling all four boxes in a row.</li>
-        <li><strong>Receive Feedback:</strong>
-          <ul>
-            <li><span class="correct">Green</span> - Correct reagent and position.</li>
-            <li><span class="present">Yellow</span> - Correct reagent but wrong position.</li>
-            <li><span class="absent">Gray</span> - Incorrect reagent.</li>
-          </ul>
-        </li>
-      </ul>
-      <hr>
-      
-      <p><em><u>Created by:</u></em> <br>Kevin Zong | Jonah Luo | Ryan Shenvi*</p>
-      <p><br><em><u>Contacts:</u></em> <br>kzong@scripps.edu | jonahluo22@gmail.com | rshenvi@scripps.edu</p>
-      <p><br><a href="https://www.shenvilab.org" target="_blank">Shenvi Lab Website</a> | <a href="https://github.com/shenvilab/Synthordle" target="_blank">Source Code</a></p>
-      
-      <button id="closeButton">Close</button>
+  <main class="game">
+    <div id="modeLabel" class="mode-label"></div>
+    <div id="board" class="board"></div>
+    <div class="citation">
+      <div id="reference" class="reference"></div>
+      <div id="credit" class="credit"></div>
     </div>
-  </div>
+    <div id="keyboard" class="keyboard"></div>
+  </main>
 
-<!-- Add canvas for fireworks animation -->
-<canvas id="fireworks" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;"></canvas>
-  <!-- Modal for game over-->
-  <div id="gameOverModal" display="flex">
-    <div class="modal-content">
-        <h2 id="gameOverMessage"></h2>
-        <button id="playAgainButton">Play Again</button>
+  <footer class="site-footer">
+    <img src="Scrippslogo.png" alt="Scripps Research" class="logo">
+    <img src="Shenvilogo.png" alt="Shenvi Laboratory" class="logo">
+  </footer>
+
+  <div id="notificationContainer" class="notification-container" aria-live="polite"></div>
+
+  <!-- Settings -->
+  <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h2 id="settingsTitle">Game Settings</h2>
+
+      <div class="setting">
+        <label for="reactionID" class="setting-label">Reaction ID</label>
+        <div class="setting-control">
+          <input type="range" id="reactionID" min="0" value="0">
+          <output id="IDValue" class="value-pill" for="reactionID">0</output>
+          <button id="randomizeButton" type="button" class="btn btn-secondary btn-small">Randomize</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <label for="numGuesses" class="setting-label">Number of guesses</label>
+        <div class="setting-control">
+          <input type="range" id="numGuesses" min="1" max="5" value="4">
+          <output id="guessValue" class="value-pill" for="numGuesses">4</output>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="setting-label" id="directionLabel">Direction</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="directionLabel">
+          <label><input type="radio" name="direction" value="retro" checked><span>Retro</span></label>
+          <label><input type="radio" name="direction" value="forward"><span>Forward</span></label>
+        </div>
+      </div>
+
+      <div class="setting">
+        <span class="setting-label" id="difficultyLabel">Difficulty</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="difficultyLabel">
+          <label><input type="radio" name="difficulty" value="hard" checked><span>Hard</span></label>
+          <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+        </div>
+      </div>
+
+      <p class="settings-note">Changing settings starts a practice game, which doesn't count toward your stats.</p>
+
+      <div class="modal-actions">
+        <button id="dailyButton" type="button" class="btn btn-secondary btn-left">Today's puzzle</button>
+        <button id="cancelButton" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="saveSettings" type="button" class="btn btn-primary" data-autofocus>Save</button>
       </div>
     </div>
   </div>
 
-  <div id="notificationContainer" class="notification-container"></div>
+  <!-- About / how to play -->
+  <div id="aboutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card about">
+      <button type="button" class="modal-close" data-close="aboutModal" aria-label="Close">&times;</button>
+      <h2 id="aboutTitle">Synthordle</h2>
+      <p class="lede">Identify a synthetic pathway for a target product by selecting the correct sequence of reaction conditions.</p>
 
-  <!-- Gear Icon for settings button -->
-  <div id="gearIcon" class="gear-icon">
-    <img src="gear.png" alt="Settings">
+      <h3>Gameplay</h3>
+      <ul>
+        <li><strong>Select Reagents:</strong> Use the displayed keyboard to choose reaction conditions.</li>
+        <li><strong>Submit a Guess:</strong> Click "Enter" after filling every box in a row.</li>
+        <li><strong>Receive Feedback:</strong>
+          <div class="legend">
+            <div class="legend-item"><span class="swatch correct"></span> Correct reagent and position.</div>
+            <div class="legend-item"><span class="swatch present"></span> Correct reagent but wrong position.</div>
+            <div class="legend-item"><span class="swatch absent"></span> Incorrect reagent.</div>
+          </div>
+        </li>
+        <li><strong>Zoom In:</strong> Click any structure or placed reagent to see it larger. On a phone, press and hold a reagent key.</li>
+        <li><strong>Daily Puzzle:</strong> Everyone gets the same puzzle each day. It counts toward your stats and streak, and you can share your result when you finish.</li>
+      </ul>
+
+      <h3>Game Settings</h3>
+      <ul>
+        <li><strong>Reaction Pathway (ID):</strong> Choose a specific reaction.</li>
+        <li><strong>Number of Guesses:</strong> Set the number of attempts.</li>
+        <li><strong>Direction:</strong> Select "Forward" or "Retro-" Synthetic Analysis.</li>
+        <li><strong>Difficulty:</strong> Choose "Hard" or "Easy" puzzles.</li>
+      </ul>
+
+      <div class="credits">
+        <p><span class="credits-label">Created by</span><br>Kevin Zong | Jonah Luo | Ryan Shenvi*</p>
+        <p><span class="credits-label">Contacts</span><br>kzong@scripps.edu | jonahluo22@gmail.com | rshenvi@scripps.edu</p>
+        <p><a href="https://www.shenvilab.org" target="_blank" rel="noopener">Shenvi Lab Website</a> | <a href="https://github.com/shenvilab/Synthordle" target="_blank" rel="noopener">Source Code</a></p>
+      </div>
+
+      <div class="modal-actions modal-actions-center">
+        <button id="closeButton" type="button" class="btn btn-primary" data-autofocus>Close</button>
+      </div>
+    </div>
   </div>
 
-  <!-- About Icon for HowtoPlay button -->
-  <div id="aboutIcon" class="about-icon">
-    <img src="about.png" alt="Settings">
+  <!-- Results + statistics -->
+  <div id="statsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-card stats-card">
+      <button type="button" class="modal-close" data-close="statsModal" aria-label="Close">&times;</button>
+
+      <div id="resultSection" class="result-section">
+        <h2 id="gameOverMessage"></h2>
+        <p id="gameOverDetail" class="gameover-detail"></p>
+        <div id="answerReveal" class="answer-reveal"></div>
+      </div>
+
+      <h3 id="statsTitle" class="stats-heading">Daily statistics</h3>
+      <div class="stats-grid">
+        <div class="stat"><span id="statPlayed" class="stat-value">0</span><span class="stat-label">Played</span></div>
+        <div class="stat"><span id="statWinPct" class="stat-value">0</span><span class="stat-label">Win %</span></div>
+        <div class="stat"><span id="statStreak" class="stat-value">0</span><span class="stat-label">Current streak</span></div>
+        <div class="stat"><span id="statMaxStreak" class="stat-value">0</span><span class="stat-label">Max streak</span></div>
+      </div>
+
+      <h3 class="stats-heading">Guess distribution</h3>
+      <div id="distribution" class="distribution"></div>
+
+      <p id="statsNote" class="stats-note"></p>
+      <p id="nextPuzzle" class="next-puzzle">Next daily puzzle in <strong id="countdown">--:--:--</strong></p>
+
+      <div id="statsActions" class="modal-actions modal-actions-center">
+        <button id="playAgainButton" type="button" class="btn btn-secondary">Play again</button>
+        <button id="shareButton" type="button" class="btn btn-share" data-autofocus>
+          Share
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+            <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div id="board"></div>
-  <div id="reference"></div>
-  <div id="credit"></div>
-  <div id="keyboard"></div>
-  <script src="wordle.js"></script>
-
-  <!-- 100% privacy-first analytics -->
-<script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-
+  <!-- Enlarged structure or reagent -->
+  <div id="zoomModal" class="modal" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <div id="zoomCard" class="modal-card zoom-card">
+      <div id="zoomBody"></div>
+      <div id="zoomCaption" class="zoom-caption"></div>
+    </div>
+  </div>
 </body>
-
-<div class="scrippslogo-container">
-  <img src="Scrippslogo.png" alt="Logo 1 Description" class="scrippslogo" />
-</div>
-
-<div class="shenvilogo-container">
-  <img src="Shenvilogo.png" alt="Logo 2 Description" class="shenvilogo" />
-</div>
-
-
-
 </html>
