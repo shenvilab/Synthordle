@@ -2,7 +2,12 @@
   "reactions": [
     {
       "ID": "0",
-      "sequence": ["mCPBA", "TMABHOAc3", "LDACBr4", "DavisOxaziridine"],
+      "sequence": [
+        {"key": "mCPBA", "note": "*m*-CPBA"},
+        {"key": "TMABHOAc3", "note": "Me4NBH(OAc)3 AcOH"},
+        {"key": "LDACBr4", "note": "LDA; CBr4"},
+        {"key": "DavisOxaziridine", "note": "NaHMDS; Davis oxaziridine"}
+      ],
       "reference": "<i>Nat. Chem.</i> <b>2015</b>, <i>7</i>, 604",
       "credit": "Shenvi Lab"
     },

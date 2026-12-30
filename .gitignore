@@ -1,2 +1,8 @@
 # macOS Finder metadata
 .DS_Store
+
+# Local-only test settings for class mode (see README)
+local/
+
+# Python cache from tools/
+__pycache__/

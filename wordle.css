@@ -118,25 +118,34 @@ body {
   color: var(--ink);
 }
 
-/* "Daily puzzle · Dec 21, 2026" / "Practice · Hard #12" */
+/* "Daily puzzle | December 21" / "Practice | Hard #12" above the board */
 .mode-label {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: clamp(11px, calc(1 * var(--u)), 13px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  font-size: clamp(13px, calc(1.2 * var(--u)), 17px);
 }
 
 .mode-label:empty {
   display: none;
 }
 
-.mode-label.practice {
-  background: #fbf3d6;
-  color: #7a6418;
+.mode-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mode-detail {
+  color: var(--muted);
+}
+
+.mode-detail::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin: 0 0.65em;
+  background: var(--line);
+  vertical-align: -0.1em;
 }
 
 /* ------------------------------------------------------------- page --- */
@@ -278,6 +287,36 @@ body {
   /* A few reagent images have a solid white background instead of a
      transparent one. Multiply makes white show the tile colour beneath. */
   mix-blend-mode: multiply;
+}
+
+/* Reagents that have a typed label instead of an image. The label scales
+   with the tile height so it fits on keys, board tiles and the reveal. */
+.face-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6%;
+  container-type: size;
+  color: #111;
+}
+
+.face-label {
+  max-height: 100%;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-size: clamp(8px, 30cqh, 20px);
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.face-label sub,
+.face-label sup {
+  font-size: 0.72em;
+  line-height: 0;
 }
 
 /* ------------------------------------------------------- animations --- */
@@ -848,6 +887,157 @@ body {
   font-size: 14px;
 }
 
+/* With the paper's conditions: one row per step, tile then conditions */
+.answer-reveal.with-notes {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.answer-step {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.answer-step .answer-tile {
+  width: 96px;
+}
+
+.answer-note {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.answer-step-number {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Class assignments */
+.class-card {
+  width: min(100%, 560px);
+}
+
+.class-course {
+  margin: -10px 0 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.class-course:empty {
+  display: none;
+}
+
+.class-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.class-name input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.class-name input:focus {
+  outline: none;
+  border-color: var(--line-strong);
+}
+
+.assignment-list {
+  display: grid;
+  gap: 10px;
+}
+
+.assignment {
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.assignment-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.assignment-date {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.assignment-scheduled {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.assignment-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* One tile per problem: attempts on green, X on gray, … while in progress */
+.problem-pip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.problem-pip.correct,
+.problem-pip.present,
+.problem-pip.absent {
+  border-color: transparent;
+}
+
+.assignment-summary {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.assignment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.assignment-submitted {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.class-note {
+  margin: 8px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* Enlarged structure or reagent */
 .zoom-card {
   width: min(100%, 520px);
@@ -884,6 +1074,19 @@ body {
 
 .zoom-caption:empty {
   display: none;
+}
+
+/* The paper's conditions under an enlarged reagent */
+.zoom-caption.zoom-note {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.zoom-note-label {
+  font-weight: 700;
 }
 
 /* ---------------------------------------------------- notifications --- */

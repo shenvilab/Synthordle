@@ -7,8 +7,7 @@
   <title>Synthordle</title>
   <meta name="description" content="A daily chemistry puzzle: choose the reaction conditions, in order, that turn a starting material into the target molecule.">
 
-  <!-- Browser tab / home-screen icons -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Browser tab / home-screen icons (the Shenvi Lab mark) -->
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -33,6 +32,14 @@
   <header class="site-header">
     <h1 id="title">Synthordle</h1>
     <div class="header-actions">
+      <!-- Shown only when class.json is set up -->
+      <button id="classIcon" class="icon-button" type="button" aria-label="Class assignments" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/>
+          <path d="M6.5 11.2v4.3c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.3"/>
+          <path d="M21.5 9v5.5"/>
+        </svg>
+      </button>
       <button id="aboutIcon" class="icon-button" type="button" aria-label="How to play">
         <img src="about.png" alt="">
       </button>
@@ -167,19 +174,27 @@
         <div id="answerReveal" class="answer-reveal"></div>
       </div>
 
-      <h3 id="statsTitle" class="stats-heading">Daily statistics</h3>
-      <div class="stats-grid">
-        <div class="stat"><span id="statPlayed" class="stat-value">0</span><span class="stat-label">Played</span></div>
-        <div class="stat"><span id="statWinPct" class="stat-value">0</span><span class="stat-label">Win %</span></div>
-        <div class="stat"><span id="statStreak" class="stat-value">0</span><span class="stat-label">Current streak</span></div>
-        <div class="stat"><span id="statMaxStreak" class="stat-value">0</span><span class="stat-label">Max streak</span></div>
+      <div id="statsBody">
+        <h3 id="statsTitle" class="stats-heading">Daily statistics</h3>
+        <div class="stats-grid">
+          <div class="stat"><span id="statPlayed" class="stat-value">0</span><span class="stat-label">Played</span></div>
+          <div class="stat"><span id="statWinPct" class="stat-value">0</span><span class="stat-label">Win %</span></div>
+          <div class="stat"><span id="statStreak" class="stat-value">0</span><span class="stat-label">Current streak</span></div>
+          <div class="stat"><span id="statMaxStreak" class="stat-value">0</span><span class="stat-label">Max streak</span></div>
+        </div>
+
+        <h3 class="stats-heading">Guess distribution</h3>
+        <div id="distribution" class="distribution"></div>
+
+        <p id="statsNote" class="stats-note"></p>
+        <p id="nextPuzzle" class="next-puzzle">Next daily puzzle in <strong id="countdown">--:--:--</strong></p>
       </div>
 
-      <h3 class="stats-heading">Guess distribution</h3>
-      <div id="distribution" class="distribution"></div>
-
-      <p id="statsNote" class="stats-note"></p>
-      <p id="nextPuzzle" class="next-puzzle">Next daily puzzle in <strong id="countdown">--:--:--</strong></p>
+      <!-- After a class problem -->
+      <div id="classActions" class="modal-actions modal-actions-center" hidden>
+        <button id="assignmentsButton" type="button" class="btn btn-secondary">All assignments</button>
+        <button id="nextProblemButton" type="button" class="btn btn-primary" data-autofocus>Next problem</button>
+      </div>
 
       <div id="statsActions" class="modal-actions modal-actions-center">
         <button id="playAgainButton" type="button" class="btn btn-secondary">Play again</button>
@@ -191,6 +206,20 @@
           </svg>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Class assignments (see "Using Synthordle in a class" in README.md) -->
+  <div id="classModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="classTitle">
+    <div class="modal-card class-card">
+      <button type="button" class="modal-close" data-close="classModal" aria-label="Close">&times;</button>
+      <h2 id="classTitle">Class assignments</h2>
+      <p id="courseName" class="class-course"></p>
+      <label class="class-name">
+        <span>Your name</span>
+        <input id="studentName" type="text" autocomplete="name" placeholder="First Last">
+      </label>
+      <div id="assignmentList" class="assignment-list"></div>
     </div>
   </div>
 
