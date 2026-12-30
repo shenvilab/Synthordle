@@ -68,6 +68,7 @@ const game = {
   takingInput: false,
   over: false,
   won: false,
+  scheme: null,        // full scheme image, for problems imported from ChemDraw
 };
 
 const dataCache = {};
@@ -470,16 +471,46 @@ function dailyIndex(count) {
   return Math.floor((x - Math.floor(x)) * count);
 }
 
-// The answer reagents plus random decoys, shuffled.
+// The answer reagents plus decoys, shuffled. Decoys are chosen to look like
+// the answers: typed and picture tiles in the same proportion as among the
+// answers (so a tile's style never gives it away), preferring tiles from the
+// same categories (see reagents.json). Two tiles with the same text never
+// appear together.
 function pickKeyboardReagents(pool, answer, count) {
-  const picked = new Set(answer);
-  const decoys = shuffle(pool.filter((r) => !picked.has(r)));
-  for (const r of decoys) {
-    if (picked.size >= count) break;
-    picked.add(r);
-  }
-  return shuffle([...picked]);
+  const picked = [...new Set(answer)];
+  const seen = new Set(picked.map(tileText));
+  const categories = new Set(picked.flatMap(tileCategories));
+  const sameCategory = (r) => tileCategories(r).some((c) => categories.has(c));
+  const ranked = (typed) => shuffle(pool.filter((r) => !picked.includes(r) && isTypedTile(r) === typed))
+    .sort((a, b) => sameCategory(b) - sameCategory(a)); // stable: random within each group
+  const typedShare = picked.filter(isTypedTile).length / picked.length;
+  const wantTyped = Math.round((count - picked.length) * typedShare);
+  const take = (list, limit) => {
+    for (const r of list) {
+      if (picked.length >= limit) break;
+      const text = tileText(r);
+      if (seen.has(text) || picked.includes(r)) continue;
+      seen.add(text);
+      picked.push(r);
+    }
+  };
+  const typedDecoys = ranked(true);
+  const pictureDecoys = ranked(false);
+  take(typedDecoys, picked.length + wantTyped);
+  take(pictureDecoys, count);
+  take(typedDecoys, count); // not enough pictures: fill up with typed tiles
+  return shuffle(picked);
 }
+
+const isTypedTile = (id) => {
+  const entry = dictionary.reagents[id];
+  return Boolean(entry && entry.label && !entry.image);
+};
+const tileCategories = (id) => splitList((dictionary.reagents[id] || {}).category).map((c) => c.toLowerCase());
+const tileText = (id) => {
+  const entry = dictionary.reagents[id];
+  return ((entry && entry.label) || id).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+};
 
 // Wordle-style scoring. `accepts[i]` is the set of keys that count as correct
 // for step i (its key plus any alternatives). A guess is "present" if it fits
@@ -865,6 +896,9 @@ async function startGame({ mode = 'practice', assignment = null, problemIndex = 
 }
 
 function renderPuzzleInfo(reaction) {
+  // Problems imported from ChemDraw come with the whole scheme as drawn.
+  game.scheme = reaction.scheme ? reactionSrc('scheme') : null;
+  updateBoardSchemeButton(); // hidden until this game is over
   const reference = (reaction.reference || '').trim();
   $('reference').innerHTML = /^no reference$/i.test(reference) ? '' : reference;
   $('credit').textContent = reaction.credit ? `Submitted by: ${reaction.credit}` : '';
@@ -1075,6 +1109,7 @@ function endGame(won, instant = false) {
   if (!won) game.intermediates.forEach((_, c) => revealIntermediate(c, instant));
   if (game.mode === 'daily') recordDailyResult();
   if (game.mode === 'class') recordClassResult();
+  updateBoardSchemeButton();
 }
 
 // Re-apply saved guesses instantly (no animation) after a refresh.
@@ -1124,39 +1159,30 @@ function revealIntermediate(col, instant = false) {
 // After a loss: the answer, left to right as on the board. When the steps
 // have the paper's conditions, they're listed step by step instead (after a
 // win too), so every game ends with what the authors actually used.
+// The full scheme (with the paper's conditions) is a button below.
 function renderAnswerReveal() {
   const box = $('answerReveal');
-  const hasNotes = game.notes.some(Boolean);
-  box.classList.toggle('with-notes', hasNotes);
-  if (game.won && !hasNotes) {
+  $('schemeButton').hidden = !(game.over && game.scheme);
+  if (game.won) {
     $('gameOverDetail').textContent = '';
     box.replaceChildren();
     return;
   }
-  $('gameOverDetail').textContent = game.won ? 'Conditions used in the paper:' : 'The correct sequence was:';
-
+  $('gameOverDetail').textContent = 'The correct sequence was:';
   const frag = document.createDocumentFragment();
-  if (hasNotes) {
-    const rows = game.answer.map((id, i) => ({ id, note: game.notes[i], step: game.stepNumbers[i] }));
-    rows.sort((a, b) => a.step - b.step).forEach(({ id, note, step }) => {
-      const row = makeEl('div', 'answer-step');
-      const tile = makeEl('span', 'answer-tile correct');
-      tile.append(makeFace(id));
-      const text = makeEl('span', 'answer-note');
-      text.append(makeEl('span', 'answer-step-number', `Step ${step}`));
-      if (note) text.append(formatReagent(note));
-      row.append(tile, text);
-      frag.append(row);
-    });
-  } else {
-    game.answer.forEach((id, i) => {
-      if (i > 0) frag.append(makeEl('span', 'answer-arrow', settings.isForward ? '→' : '←'));
-      const tile = makeEl('span', 'answer-tile correct');
-      tile.append(makeFace(id));
-      frag.append(tile);
-    });
-  }
+  game.answer.forEach((id, i) => {
+    if (i > 0) frag.append(makeEl('span', 'answer-arrow', settings.isForward ? '→' : '←'));
+    const tile = makeEl('span', 'answer-tile correct');
+    tile.append(makeFace(id));
+    frag.append(tile);
+  });
   box.replaceChildren(frag);
+}
+
+// Below the board once the game is over, so the scheme can still be opened
+// after the results are closed.
+function updateBoardSchemeButton() {
+  $('boardSchemeButton').hidden = !(game.over && game.scheme);
 }
 
 // ----------------------------------------------------------- stats modal --
@@ -1307,7 +1333,7 @@ function openZoomStructure(src, label) {
   $('zoomBody').replaceChildren(img);
   $('zoomCaption').textContent = label;
   $('zoomCaption').classList.remove('zoom-note');
-  $('zoomCard').classList.remove('zoom-reagent-card');
+  $('zoomCard').classList.remove('zoom-reagent-card', 'zoom-scheme-card');
   openZoom();
 }
 
@@ -1319,6 +1345,7 @@ function openZoomReagent(id, note = '') {
   $('zoomCaption').replaceChildren();
   $('zoomCaption').classList.toggle('zoom-note', Boolean(note));
   if (note) $('zoomCaption').append(makeEl('span', 'zoom-note-label', 'In the paper: '), formatReagent(note));
+  $('zoomCard').classList.remove('zoom-scheme-card');
   $('zoomCard').classList.add('zoom-reagent-card');
   openZoom();
 }
@@ -1326,6 +1353,19 @@ function openZoomReagent(id, note = '') {
 function openZoom() {
   zoomArmed = false; // ignore the release of the press that opened it
   openModal('zoomModal');
+}
+
+// The whole scheme with the paper's conditions, after the game. On a narrow
+// screen it scrolls sideways rather than shrinking out of legibility.
+function openZoomScheme() {
+  const frame = makeEl('div', 'zoom-scheme');
+  frame.append(makeImg(game.scheme, 'Full scheme with the conditions used in the paper'));
+  $('zoomBody').replaceChildren(frame);
+  $('zoomCaption').textContent = 'Full scheme';
+  $('zoomCaption').classList.remove('zoom-note');
+  $('zoomCard').classList.remove('zoom-reagent-card');
+  $('zoomCard').classList.add('zoom-scheme-card');
+  openZoom();
 }
 
 // Settings form <-> settings object. The form is filled when the modal opens,
@@ -1435,12 +1475,11 @@ function onBoardClick(e) {
     openZoomStructure(structure.dataset.zoomSrc, structure.dataset.zoomLabel);
     return;
   }
+  // Just the tile: the paper's conditions are only shown once the game is
+  // over, in the results and the full scheme.
   const tile = e.target.closest('.box');
   if (!tile || !tile.dataset.reagent) return;
-  // Once a step is solved (or the game is over), show the paper's conditions.
-  const col = game.tiles.reduce((found, row) => (found >= 0 ? found : row.indexOf(tile)), -1);
-  const solved = col >= 0 && (game.over || game.tiles.some((row) => row[col] && row[col].classList.contains('correct')));
-  openZoomReagent(tile.dataset.reagent, solved ? game.notes[col] : '');
+  openZoomReagent(tile.dataset.reagent);
 }
 
 function onKeyDown(e) {
@@ -1493,6 +1532,8 @@ async function init() {
     radio.addEventListener('change', () => syncReactionSlider());
   });
   $('shareButton').addEventListener('click', shareResults);
+  $('schemeButton').addEventListener('click', openZoomScheme);
+  $('boardSchemeButton').addEventListener('click', openZoomScheme);
   $('playAgainButton').addEventListener('click', () => {
     closeModal('statsModal');
     openSettings();

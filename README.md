@@ -12,60 +12,82 @@ Problems 11, 12, 13, 14 -  Github user: y-oyama-lrcs
 
 ---
 
-## Adding a problem from ChemDraw
+## Adding problems from ChemDraw
 
-`tools/import_scheme.py` turns one ChemDraw scheme into a finished problem: structure images, the `reactions.json` entry, and the arrow text as each step's paper's conditions.
+`tools/import_scheme.py` turns ChemDraw schemes into finished problems: structure images, the `reactions.json` entry, a tile for each step, the arrow text as each step's conditions, and a picture of the whole scheme that players can open at the end of the game.
 
-**Draw** the route left to right: starting material → intermediates → target, up to 4 arrows. House style:
+**First time only:** `brew install poppler`, then `pip3 install pillow openpyxl`.
 
-- a gray box around every structure (starting material, each intermediate, target);
+**Draw** each problem left to right: starting material → intermediates → target, up to 4 arrows. House style:
+
+- a gray box around every structure (starting material, each intermediate, target), all the same size as in the template. Each image is cut to exactly its box, so structures keep the size you draw them at; keep each one inside its box (the import warns when one sticks out);
 - the conditions as text over each arrow (text under the arrow is read too);
-- nothing else on the page: no compound numbers, extra structures or brackets.
+- nothing else on the page: no compound numbers, extra structures or brackets. Grouping things to line them up is fine.
 
-The boxes are left out of the images, even where a box touches its structure.
+**Save twice** from ChemDraw, named after the problem: *File → Save As → ChemDraw XML* (`Hard_12.cdxml`) and *File → Save As → PDF* (`Hard_12.pdf`). Use `Easy_3`, `Class_0` and so on for the other sets; a number that doesn't exist yet adds a new problem. Keep the files together in `local/schemes/` (not uploaded to GitHub).
 
-**Save twice** from ChemDraw: *File → Save As → ChemDraw XML (.cdxml)*, and *File → Save As → PDF* with the same name.
-
-**Run** from the Synthordle folder (first time only: `brew install poppler` and `pip3 install pillow`):
+**Import** a whole folder, or one file:
 
 ```bash
-python3 tools/import_scheme.py ~/Desktop/Smith2024.cdxml --set Class --credit "Ryan Shenvi" \
-  --reference "<i>J. Am. Chem. Soc.</i> <b>2024</b>, <i>146</i>, 1234" --dry-run
+python3 tools/import_scheme.py local/schemes --dry-run      # look first
+python3 tools/import_scheme.py local/schemes                # write
+python3 tools/import_scheme.py local/schemes/Class_0.cdxml --credit "Ryan Shenvi" \
+  --reference "<i>J. Am. Chem. Soc.</i> <b>2024</b>, <i>146</i>, 1234"
 ```
 
-It lists each step's reagent key and conditions. Drop `--dry-run` to write the files.
+Each import also saves the whole scheme as drawn (`scheme.png`); at the end of the game, players can open it with **See the full scheme** to read the exact conditions. Re-importing an existing problem replaces its structure images and conditions but keeps its keyboard tiles, reference and credit (give `--reference`/`--credit` to change those, or `--retype` to switch its tiles to typed ones from the arrow text). Afterwards:
 
-- Each step's key comes from the arrow text. If a picture with that name already exists (in any set) it is reused; otherwise the arrow text becomes a typed tile, saved in `reagents.json`. A reagent drawn as a structure over the arrow becomes a new picture.
-- When it says *similar existing pictures*, the same reagent is probably already in the game under another name. Rerun with `--keys` (one per step, comma-separated) to reuse those names instead, so the keyboard doesn't show the same reagent twice.
-- `--id N` replaces problem N (re-importing keeps its current keys); without it the problem is added at the end.
-- Check the result locally (`python3 -m http.server 8000`) before pushing.
+- open `local/import-review.html` to check every crop and step;
+- the terminal ends with how many problems are done and which are still to draw.
 
----
+## Reagent tiles
 
-## Standard reagents and the paper's conditions
+For a **new** problem, each step's tile is matched from the arrow text: first to an existing tile, ignoring case, spaces and punctuation (`m-CPBA` = `mCPBA`), then to an existing picture named after the same reagents in any order (`DMAP, Et3N, Ms2O` → `Ms2ODMAPEt3N`). Only when nothing matches does the arrow text become a new typed tile, or a new picture if a structure is drawn on the arrow. Different wording of the same reagent still makes separate tiles; the import flags likely matches (*looks like: …*), and you combine them in the tiles workbook:
 
-Each step's answer is a reagent **key**. Keys can come with accepted alternatives (also scored green) and with the conditions the paper used, which players see once a step is solved and at the end of the game. Nothing changes until you fill these in.
-
-The easiest way to manage this is the review spreadsheet (`local/reagent-review.xlsx`; its first tab explains every column):
-
-1. Upload it to Google Drive, open it and choose **File → Save as Google Sheets**.
-2. Share it as **Anyone with the link → Viewer**.
-3. Paste the link into `reagents.json`:
-
-```json
-{ "sheet": "https://docs.google.com/spreadsheets/d/…/edit", "keysTab": "Reagent keys", "stepsTab": "Steps", "reagents": {} }
+```bash
+python3 tools/reagent_tiles.py export    # writes local/reagent-tiles.xlsx
+python3 tools/reagent_tiles.py apply     # after editing it
 ```
 
-The game reads two tabs. It finds columns by their header text, so keep row 1 as it is.
+Edit the yellow columns:
 
-| Tab | Columns | What it does |
-|---|---|---|
-| Reagent keys | Key, Label, Category, Also accept, Image | One row per key. A **Label** shows typed text on the tile instead of a picture; leave it blank to keep the picture with the same name. **Also accept** lists other keys that count as correct. |
-| Steps | Problem, Step, Standard key, Also accept (this step only), Paper's conditions | One row per step (`H12`, step 1 = from the starting material). A blank Standard key keeps the current reagent. Step-level Also accept replaces the key's own list. |
+| Column | Effect |
+|---|---|
+| Label | Text shown on the tile. |
+| Category | The kind of transformation (e.g. oxidation). Keyboard decoys come from the same categories as the answers, so they're plausible. |
+| Merge into | Another tile's key. This tile is replaced by that one in every problem, and its wording is remembered, so later imports of the same text go to the merged tile. |
+| Also accept | Other keys that also count as correct wherever this tile is the answer. |
 
-Labels and conditions are typeset automatically: numbers after a letter or bracket become subscripts (CH2Cl2, Et3N), *n-*/*t-*/*i-* prefixes, O*t*Bu and *then* are italic, and `hv` becomes hν. You can also use `^{2+}`, `_{x}`, `*italic*`, and a new line in the cell (or `\n`).
+*Looks like* lists probable duplicates. Run `export` again before the next round of edits.
 
-Without a sheet, the same information can go straight into the files: `reagents.json` → `"reagents": { "DMP": { "label": "", "category": "", "accepts": ["Swern"], "image": "" } }`, and in `reactions.json` a step can be an object instead of a name: `{ "key": "DMP", "accepts": [], "note": "conditions" }`. The sheet wins where both are set. When running locally, `local/reagents.json` is read before `reagents.json`.
+### Generic tiles: Δ, [O] and so on
+
+The ChemDraw arrows keep the exact conditions (players see them in the full scheme at the end); the keyboard can use an abridged tile instead. Tiles are chosen **per reagent**: once DMP is merged into `[O]`, every problem using DMP shows `[O]`, and any later arrow that says "DMP" lands on `[O]` too.
+
+1. Make the generic tile, as a picture in the same style as the rest of the keyboard:
+   `python3 tools/reagent_tiles.py picture reduction "[H]" --category reduction`
+2. In the tiles workbook, set **Merge into** on each reagent that should use it, then `apply`.
+
+Arrows that only heat (a temperature of 50 °C or more, or *reflux*, optionally with a solvent) go to the `heat` tile (Δ) automatically.
+
+**Exceptions:** when one step should keep a specific tile, pin it, and merges and rules leave that step alone:
+
+```bash
+python3 tools/reagent_tiles.py step H16 1 DMP      # H16 step 1 shows DMP, not [O]
+python3 tools/reagent_tiles.py step H16 1 --unpin  # back to the default
+```
+
+The keyboard never shows two tiles with the same text, and picks typed decoys for typed answers and picture decoys for picture answers, so a tile's style doesn't give it away. While problems are being redrawn, the old picture tiles stay on the problems that haven't been converted yet. Once every problem is converted, merge each leftover picture into its typed tile.
+
+Labels and conditions are typeset automatically: numbers after a letter or bracket become subscripts (CH2Cl2, Et3N), *n-*/*t-*/*i-* prefixes, O*t*Bu and *then* are italic, and `hv` becomes hν. ChemDraw italics come through as `*italic*`; you can also use `^{2+}` and `_{x}`.
+
+<details>
+<summary>File formats</summary>
+
+`reagents.json` holds the tiles: `"reagents": { "mcpba": { "label": "*m*-CPBA", "category": "oxidation", "accepts": [], "written": ["*m*-CPBA"] } }`. In `reactions.json` a step is a tile key, or `{ "key": "mcpba", "note": "conditions" }`. When running locally, `local/reagents.json` is read before `reagents.json`.
+
+`reagents.json` can also point to a Google Sheet (`"sheet": "<link>"`) whose *Reagent keys* tab (Key, Label, Category, Also accept, Image) and *Steps* tab (Problem, Step, Standard key, Also accept, Paper's conditions) override the files live, without re-importing.
+</details>
 
 ---
 
@@ -126,11 +148,7 @@ The number after each problem code is how many attempts it took; `X/10` means it
 
 ### 3. Class-only problems (optional)
 
-Problems that should never appear in the daily puzzle or practice go in the `Class` folder, in the same format as `Hard`:
-
-- `Class/reactions.json`: add entries to `"reactions"` just like `Hard/reactions.json`. The first one is `C0`, the next `C1`, and so on.
-- `Class/Reactions/<number>/`: `sm.png`, `product.png`, and `int0.png`, `int1.png`, … for the intermediates.
-- `Class/Reagents/<name>.png`: one image for **every** reagent used in a class problem, made with `ReagentBoxDONOTRESIZE.cdxml`. Copy images from `Hard/Reagents` if a reagent is already there.
+Problems that should never appear in the daily puzzle or practice go in the `Class` set. Draw them in the house style, save them as `Class_0.cdxml` / `Class_0.pdf`, `Class_1…`, and import them (see [Adding problems from ChemDraw](#adding-problems-from-chemdraw)). The first is `C0` in the assignments sheet, the next `C1`, and so on.
 
 Decoy reagents on the keyboard are drawn from both the Class and Hard sets.
 

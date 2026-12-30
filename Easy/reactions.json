@@ -2,7 +2,7 @@
   "reactions": [
     {
       "ID": "0",
-      "sequence": ["NH3NaBH3CN", "O3Me2S","H+NaBH3CN"],
+      "sequence": ["NH3NaBH3CN", "O3Me2S", "H+NaBH3CN"],
       "reference": "No Reference"
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "ID": "14",
-      "sequence": ["PBr3", "Mg0", "formaldehyde", "Swern"],
+      "sequence": ["PBr3", "Mg0", "formaldehyde", "oxidation"],
       "reference": "No Reference"
     },
     {
@@ -95,22 +95,11 @@
       "sequence": ["butyrlchlorideAlCl3", "LAH", "PBr3"],
       "reference": "No Reference"
     }
-    
-
   ],
-  "reagents": ["NH3NaBH3CN", "O3Me2S","H+NaBH3CN",
-                "NaNH21BromoButane", "HgSO4",
-                "KOtBu", "Grubbs",
-                "Na0NH3",
-                "O3Me2S", "CoreyFuchs",
-                "Br2", "xsKOH",
-                "POCl3", "mCPBA",
-                "HBrH2O2", "NaH",
-                "NaH2CH3Br", "EtMgBr",
-                "Cl2AlCl3", "HNO3H2SO4",
-                "MeClAlCl3", "Br2FeBr3",
-                "KMnO4",
-                "butyrlchlorideAlCl3", "LAH"
-              ]
-          
+  "reagents": [
+    "NH3NaBH3CN", "O3Me2S", "H+NaBH3CN", "NaNH21BromoButane", "HgSO4", "KOtBu",
+    "Grubbs", "Na0NH3", "CoreyFuchs", "Br2", "xsKOH", "POCl3",
+    "mCPBA", "HBrH2O2", "NaH", "NaH2CH3Br", "EtMgBr", "Cl2AlCl3",
+    "HNO3H2SO4", "MeClAlCl3", "Br2FeBr3", "KMnO4", "butyrlchlorideAlCl3", "LAH"
+  ]
 }

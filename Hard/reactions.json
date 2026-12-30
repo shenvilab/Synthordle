@@ -3,90 +3,121 @@
     {
       "ID": "0",
       "sequence": [
-        {"key": "mCPBA", "note": "*m*-CPBA"},
-        {"key": "TMABHOAc3", "note": "Me4NBH(OAc)3 AcOH"},
+        {"key": "mCPBA", "note": "*m*-CPBA CH2Cl2"},
+        {"key": "TMABHOAc3", "note": "Me4NBH(OAc)3 AcOH, THF"},
         {"key": "LDACBr4", "note": "LDA; CBr4"},
         {"key": "DavisOxaziridine", "note": "NaHMDS; Davis oxaziridine"}
       ],
       "reference": "<i>Nat. Chem.</i> <b>2015</b>, <i>7</i>, 604",
-      "credit": "Shenvi Lab"
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "1",
-      "sequence": ["AnaeriobicMukaiyama", "IsoprenylOAc", "CrO3TBAIO4", "Ms2ODMAPEt3N"],
+      "sequence": [
+        {"key": "AnaeriobicMukaiyama", "note": "Fe(acac)3 4-MeO3S(C6H4)NO2 PhSiH3"},
+        {"key": "IsoprenylOAc", "note": "pTsOH"},
+        {"key": "CrO3TBAIO4", "note": "CrO3 nBu4NIO4"},
+        {"key": "Ms2ODMAPEt3N", "note": "DMAP, Et3N Ms2O"}
+      ],
       "reference": "<i>J. Am. Chem. Soc.</i> <b>2023</b>, <i>145</i>, 15714",
-      "credit": "Shenvi Lab"
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "2",
-      "sequence": ["mesitylene", "DMP", "CH2OKOH", "MsClEt3NDBU"],
+      "sequence": [
+        {"key": "heat", "note": "160 °C mesitylene"},
+        {"key": "oxidation", "note": "DMP pyridine, H_{2}O"},
+        {"key": "CH2OKOH", "note": "KOH, aq. CH_{2}O"},
+        {"key": "MsClEt3NDBU", "note": "MsCl, Et_{3}N *then* DBU"}
+      ],
       "reference": "<i>J. Am. Chem. Soc.</i> <b>2023</b>, <i>145</i>, 20634",
-      "credit": "Shenvi Lab"
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "3",
-      "sequence": ["PhSHAIBN", "POCl3Pyr", "SnCl4Methacrolein", "NaBH4"],
-      "reference" : "<i>J. Org. Chem. </i><b>2001</b>, <i>66</i>, 8843",
-      "credit": "Shenvi Lab"
+      "sequence": [
+        {"key": "PhSHAIBN", "note": "PhSH AIBN"},
+        {"key": "POCl3Pyr", "note": "POCl3, Py"},
+        {"key": "SnCl4Methacrolein", "note": "SnCl4"},
+        {"key": "NaBH4", "note": "NaBH4"}
+      ],
+      "reference": "<i>J. Org. Chem. </i><b>2001</b>, <i>66</i>, 8843",
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "4",
-      "sequence": ["LDACO2", "methylphosphoylide", "COCl2", "iPr2NEt"],
-      "reference" : "<i>Tet. Lett.</i> <b>1985</b>, <i>26</i>, 3535",
-      "credit": "Shenvi Lab"
+      "sequence": [
+        {"key": "LDACO2", "note": "LDA; CO2"},
+        {"key": "methylphosphoylide", "note": "H2C=PPh3"},
+        {"key": "COCl2", "note": "(COCl)2"},
+        {"key": "iPr2NEt", "note": "iPr2NEt"}
+      ],
+      "reference": "<i>Tet. Lett.</i> <b>1985</b>, <i>26</i>, 3535",
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "5",
-      "sequence": ["MeLi", "HClMeOH", "NH2NH2", "240C"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>1970</b>, <i>92</i>, 5657",
-      "credit": "Shenvi Lab"
+      "sequence": [
+        {"key": "MeLi", "note": "MeLi"},
+        {"key": "HClMeOH", "note": "HCl, MeOH"},
+        {"key": "NH2NH2", "note": "NH2NH2"},
+        {"key": "heat", "note": "240°C"}
+      ],
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>1970</b>, <i>92</i>, 5657",
+      "credit": "Shenvi Lab",
+      "scheme": true
     },
     {
       "ID": "6",
       "sequence": ["Zn", "mCPBA", "oxalicacid", "NaOH"],
-      "reference" : "<i>J. Org. Chem.</i> <b>1989</b>, <i>54</i>, 681",
+      "reference": "<i>J. Org. Chem.</i> <b>1989</b>, <i>54</i>, 681",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "7",
       "sequence": ["OsO4", "TsClPyr", "KOtBu", "methylphosphoylide"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>1966</b>, <i>88</i>, 4113; <i>J. Am. Chem. Soc.</i> <b>1969</b>, <i>91</i>, 6473",
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>1966</b>, <i>88</i>, 4113; <i>J. Am. Chem. Soc.</i> <b>1969</b>, <i>91</i>, 6473",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "8",
       "sequence": ["propenyllithium", "PCC", "EtAlCl2", "CH2OMe2AlCl"],
-      "reference" : "<i>J. Org. Chem.</i> <b>1993</b>, <i>58</i>, 1030",
+      "reference": "<i>J. Org. Chem.</i> <b>1993</b>, <i>58</i>, 1030",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "9",
       "sequence": ["TiCl4CH2Br2", "tBuLiDMF", "NaBH4", "triethylorthoacetate"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>2021</b>, <i>143</i>, 18287",
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>2021</b>, <i>143</i>, 18287",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "10",
-      "sequence": ["aminophenylaziridine", "Bu3SnHAIBN", "Swern", "MeMgBrTiCl4"],
-      "reference" : "<i>Bull. Korean Chem. Soc.</i> <b>1999</b>, <i>20</i>, 3",
+      "sequence": ["aminophenylaziridine", "Bu3SnHAIBN", "oxidation", "MeMgBrTiCl4"],
+      "reference": "<i>Bull. Korean Chem. Soc.</i> <b>1999</b>, <i>20</i>, 3",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "11",
       "sequence": ["CuICsOAc", "Pd2dba3alkene", "PhSHNBS", "CuICsOAc"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>2006</b>, <i>128</i>, 7136",
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>2006</b>, <i>128</i>, 7136",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "12",
       "sequence": ["TMPTBSOTf", "mesitylene150pTsOH", "NaBH4tBuOKMeI", "LDAO2SnCl2"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>2023</b>, <i>145</i>, 3903",
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>2023</b>, <i>145</i>, 3903",
       "credit": "Shenvi Lab"
     },
     {
       "ID": "13",
       "sequence": ["SeO2tBuOOH", "DMPRhCl3", "KOtBuO2POMe3", "NaBH4"],
-      "reference" : "<i>J. Am. Chem. Soc.</i> <b>2004</b>, <i>126</i>, 16300",
+      "reference": "<i>J. Am. Chem. Soc.</i> <b>2004</b>, <i>126</i>, 16300",
       "credit": "Shenvi Lab"
     },
     {
@@ -103,7 +134,7 @@
     },
     {
       "ID": "16",
-      "sequence": ["DMP", "NaClO2NaH2PO4", "4PPYTsClEt3N", "LiAlH4nBu4NF"],
+      "sequence": ["oxidation", "NaClO2NaH2PO4", "4PPYTsClEt3N", "LiAlH4nBu4NF"],
       "reference": "<i>Angew. Chem. Int. Ed.</i> <b>2022</b>, <i>61</i>, e202200576",
       "credit": "Shenvi Lab"
     },
@@ -115,7 +146,7 @@
     },
     {
       "ID": "18",
-      "sequence": ["TIPSClDBU", "panisidinePdOAc2", "PdOAc2CuOAc2AcOH","BBr3"],
+      "sequence": ["TIPSClDBU", "panisidinePdOAc2", "PdOAc2CuOAc2AcOH", "BBr3"],
       "reference": "<i> Org. Lett.</i> <b>2024 </b>, <i>26</i>, 5243",
       "credit": "Shenvi Lab"
     },
@@ -157,7 +188,7 @@
     },
     {
       "ID": "25",
-      "sequence": ["BH3cyclohexeneH2O2", "DMP", "BestmannOhira", "nBuLiClCO2Me"],
+      "sequence": ["BH3cyclohexeneH2O2", "oxidation", "BestmannOhira", "nBuLiClCO2Me"],
       "reference": "<i>J. Am. Chem. Soc.</i> <b>2002</b>, <i>124</i>, 4956",
       "credit": "Shenvi Lab"
     },
@@ -175,7 +206,7 @@
     },
     {
       "ID": "28",
-      "sequence": ["DDQ", "Swern", "allylglycinate", "benzyolisocyanate"],
+      "sequence": ["DDQ", "oxidation", "allylglycinate", "benzyolisocyanate"],
       "reference": "<i>Chem. Eur. J.</i> <b>2024</b>, <i>30</i>,  e202304272",
       "credit": "Shenvi Lab"
     },
@@ -247,7 +278,7 @@
     },
     {
       "ID": "40",
-      "sequence": ["PMBBr-NaHMDS", "nBuLi", "DMP", "BestmannOhira"],
+      "sequence": ["PMBBr-NaHMDS", "nBuLi", "oxidation", "BestmannOhira"],
       "reference": "<i>J. Am. Chem. Soc.</i>, <b>2024</b>, <i>146</i>, 17757",
       "credit": "Shenvi Lab"
     },
@@ -313,68 +344,37 @@
     },
     {
       "ID": "51",
-      "sequence": ["Rh2TFA4", "NaHPrenylbromide", "TBAF", "DMP"],
+      "sequence": ["Rh2TFA4", "NaHPrenylbromide", "TBAF", "oxidation"],
       "reference": "<i>J. Am. Chem. Soc.</i> <b>2024</b>, <i>146</i>, 18886–18891",
       "credit": "P. Loch"
     }
-    
-    
-
-
-
-
   ],
-  "reagents": ["LDACBr4", "DavisOxaziridine", "TMABHOAc3", "mCPBA", "AnaeriobicMukaiyama", 
-              "IsoprenylOAc", "CrO3TBAIO4", "Ms2ODMAPEt3N", "mesitylene", 
-              "DMP", "CH2OKOH", "MsClEt3NDBU", "PhSHAIBN", "POCl3Pyr", 
-              "SnCl4Methacrolein", "NaBH4", "LDACO2", "methylphosphoylide", 
-              "COCl2", "iPr2NEt", "MeLi", "HClMeOH", "NH2NH2", "240C", 
-              "Zn", "oxalicacid", "NaOH", "OsO4", "TsClPyr", "KOtBu", 
-              "propenyllithium", "EtAlCl2", "CH2OMe2AlCl", "TiCl4CH2Br2", 
-              "tBuLiDMF", "triethylorthoacetate", "aminophenylaziridine", 
-              "Bu3SnHAIBN", "Swern", "MeMgBrTiCl4", "CuICsOAc", "Pd2dba3alkene", 
-              "PhSHNBS", "TMPTBSOTf", "mesitylene150pTsOH", "NaBH4tBuOKMeI", 
-              "LDAO2SnCl2", "SeO2tBuOOH", "DMPRhCl3", "KOtBuO2POMe3", 
-              "PBu3DEADButyricacid", "hvAcOH", "KMnO4Octanoic", 
-              "OsO4NMOCitricAcid", "Ac2ODMAP", "CuOAcbutynylpivalate", 
-              "NaClO2NaH2PO4", "4PPYTsClEt3N", "LiAlH4nBu4NF", "TFAA", 
-              "Na2S4", "BBr3", "PdOAc2CuOAc2AcOH", "panisidinePdOAc2", 
-              "TIPSClDBU", "BnOHNaH", "PhLiGlycidylEtherBF3", "TIPSOTf26lutidine", 
-              "catTsOH", "AlMe3", "NaIO4TBAIO4", "PPh3CBr4", "nBuLiCH2O", 
-              "propanediamine", "TBAF", "PPh32PdCl2", "TMSOTf", "PCC", 
-              "SmI2", "TMSCN", "hvHClO4", "EEACE", "BurgessthenHCl", 
-              "DBU", "H2PdC", "SeO2tBuOOHMnO2", "BH3cyclohexeneH2O2", 
-              "BestmannOhira", "nBuLiClCO2Me", "NaOMe", "H2O2", "TBDPSClEt3NDMAP", 
-              "MeMgBr", "TMSI26lutidine", "CuCNnBuLiBu3SnHNIS", "tBuLiPMBglycidolBF3", 
-              "DDQ", "allylglycinate", "benzyolisocyanate", "MsClLiCl26lutidine", 
-              "Nadiethylmalonate", "KOHEtOH", "Et3Ntoluenereflux", "mAnisoleMgBr", 
-              "O3PPh3", "TsOHPhMeHeat", "LiNH3HCl", "TBSClimidazoleDMAP", 
-              "vinylgrignardthenPhNMe2AcCl", "LiHMDSTBSClthenMeI", "DIBALH", 
-              "PIFAMeOH", "silylketeneacetalTMSCH2MgCl", "HCl", "mCPBAAc2OEt3NDMAP", 
-              "hexadieneMgBr", "PhMeBHT140", "microwaveDCB185", "TBSimidazolethenDDQ", 
-              "CS2NaHMDSMeI", "PdOAc2NaOtBuO2DMF", "AlCl3H2O", "MukaiyamaReagent", 
-              "allylTMSBF3OEt2", "BDSB", "O3Me2SNaBH4", "Lawessons", "RaneyNi", 
-              "PMBBr-NaHMDS", "nBuLi", "Ac2ONaOAc", "iPrMgBrCuITMSClLiClTBAF", 
-              "TsNHNH2HBcatNaOAc", "TsOHDCM", "mesAcrCuOAc2hv", "PdC-Hacetoxylation", 
-              "NaBO3", "iodomethane", "co2co8", "memgbr_lacl3_licl", "OH_directed_V_epoxidation", 
-              "martins_sulfurane", "NBSAgNO3", "PPh3AgOTf", "arylCsF", "dmsoheat", 
-              "hvethylenetrithiocarbonate", "LAH", "DTTEt3N", "MsClPyridine", "AgOTfMnNO2", 
-              "Cl3CCNDBU", "proline", "iodide", "palladium"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  "reagents": [
+    "LDACBr4", "DavisOxaziridine", "TMABHOAc3", "mCPBA", "AnaeriobicMukaiyama", "IsoprenylOAc",
+    "CrO3TBAIO4", "Ms2ODMAPEt3N", "heat", "oxidation", "CH2OKOH", "MsClEt3NDBU",
+    "PhSHAIBN", "POCl3Pyr", "SnCl4Methacrolein", "NaBH4", "LDACO2", "methylphosphoylide",
+    "COCl2", "iPr2NEt", "MeLi", "HClMeOH", "NH2NH2", "Zn",
+    "oxalicacid", "NaOH", "OsO4", "TsClPyr", "KOtBu", "propenyllithium",
+    "EtAlCl2", "CH2OMe2AlCl", "TiCl4CH2Br2", "tBuLiDMF", "triethylorthoacetate", "aminophenylaziridine",
+    "Bu3SnHAIBN", "MeMgBrTiCl4", "CuICsOAc", "Pd2dba3alkene", "PhSHNBS", "TMPTBSOTf",
+    "mesitylene150pTsOH", "NaBH4tBuOKMeI", "LDAO2SnCl2", "SeO2tBuOOH", "DMPRhCl3", "KOtBuO2POMe3",
+    "PBu3DEADButyricacid", "hvAcOH", "KMnO4Octanoic", "OsO4NMOCitricAcid", "Ac2ODMAP", "CuOAcbutynylpivalate",
+    "NaClO2NaH2PO4", "4PPYTsClEt3N", "LiAlH4nBu4NF", "TFAA", "Na2S4", "BBr3",
+    "PdOAc2CuOAc2AcOH", "panisidinePdOAc2", "TIPSClDBU", "BnOHNaH", "PhLiGlycidylEtherBF3", "TIPSOTf26lutidine",
+    "catTsOH", "AlMe3", "NaIO4TBAIO4", "PPh3CBr4", "nBuLiCH2O", "propanediamine",
+    "TBAF", "PPh32PdCl2", "TMSOTf", "PCC", "SmI2", "TMSCN",
+    "hvHClO4", "EEACE", "BurgessthenHCl", "DBU", "H2PdC", "SeO2tBuOOHMnO2",
+    "BH3cyclohexeneH2O2", "BestmannOhira", "nBuLiClCO2Me", "NaOMe", "H2O2", "TBDPSClEt3NDMAP",
+    "MeMgBr", "TMSI26lutidine", "CuCNnBuLiBu3SnHNIS", "tBuLiPMBglycidolBF3", "DDQ", "allylglycinate",
+    "benzyolisocyanate", "MsClLiCl26lutidine", "Nadiethylmalonate", "KOHEtOH", "Et3Ntoluenereflux", "mAnisoleMgBr",
+    "O3PPh3", "TsOHPhMeHeat", "LiNH3HCl", "TBSClimidazoleDMAP", "vinylgrignardthenPhNMe2AcCl", "LiHMDSTBSClthenMeI",
+    "DIBALH", "PIFAMeOH", "silylketeneacetalTMSCH2MgCl", "HCl", "mCPBAAc2OEt3NDMAP", "hexadieneMgBr",
+    "PhMeBHT140", "microwaveDCB185", "TBSimidazolethenDDQ", "CS2NaHMDSMeI", "PdOAc2NaOtBuO2DMF", "AlCl3H2O",
+    "MukaiyamaReagent", "allylTMSBF3OEt2", "BDSB", "O3Me2SNaBH4", "Lawessons", "RaneyNi",
+    "PMBBr-NaHMDS", "nBuLi", "Ac2ONaOAc", "iPrMgBrCuITMSClLiClTBAF", "TsNHNH2HBcatNaOAc", "TsOHDCM",
+    "mesAcrCuOAc2hv", "PdC-Hacetoxylation", "NaBO3", "iodomethane", "co2co8", "memgbr_lacl3_licl",
+    "OH_directed_V_epoxidation", "martins_sulfurane", "NBSAgNO3", "PPh3AgOTf", "arylCsF", "dmsoheat",
+    "hvethylenetrithiocarbonate", "LAH", "DTTEt3N", "MsClPyridine", "AgOTfMnNO2", "Cl3CCNDBU",
+    "proline", "iodide", "palladium"
   ]
 }

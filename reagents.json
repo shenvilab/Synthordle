@@ -2,5 +2,28 @@
   "sheet": "",
   "keysTab": "Reagent keys",
   "stepsTab": "Steps",
-  "reagents": {}
+  "reagents": {
+    "heat": {
+      "label": "Δ",
+      "image": "heat",
+      "category": "heat",
+      "written": [
+        "240C",
+        "mesitylene",
+        "160 °C",
+        "240°C",
+        "160 °C mesitylene"
+      ]
+    },
+    "oxidation": {
+      "label": "[O]",
+      "image": "oxidation",
+      "category": "oxidation",
+      "written": [
+        "DMP",
+        "Swern",
+        "DMP pyridine, H_{2}O"
+      ]
+    }
+  }
 }
